@@ -1,0 +1,75 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: pharmacare-ai
+  sql:
+    init:
+      mode: never
+  datasource:
+    url: jdbc:mysql://localhost:3306/pharmacare_ai?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: Root@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  # File upload size limits
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 15MB
+
+# Logging Configuration
+logging:
+  level:
+    org:
+      springframework:
+        security: INFO
+        web: INFO
+      hibernate:
+        SQL: DEBUG
+
+# Custom Application Properties
+app:
+  upload:
+    dir: uploads/medicines
+  jwt:
+    # 512-bit Base64-encoded secret key for HS512 algorithm
+    secret: dGhlLXNhZmUtYW5kLXNlY3VyZS1wcml2YXRlLWtleS1mb3ItcGhhcm1hY2FyZS1haS1hcHBsaWNhdGlvbi1zZWNyZXQtY29kZQ==
+    # Token expiration times in milliseconds
+    expiration-ms: 86400000        # 24 hours
+    remember-me-expiration-ms: 604800000  # 7 days
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info,metrics"
+  endpoint:
+    health:
+      show-details: always
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:mysql://mysql:3306/pharmacare_ai?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: password123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect

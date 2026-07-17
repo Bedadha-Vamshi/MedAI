@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  sql:
+    init:
+      mode: never
+
+app:
+  upload:
+    dir: uploads/medicines
+  jwt:
+    secret: dGhlLXNhZmUtYW5kLXNlY3VyZS1wcml2YXRlLWtleS1mb3ItcGhhcm1hY2FyZS1haS1hcHBsaWNhdGlvbi1zZWNyZXQtY29kZQ==
+    expiration-ms: 86400000
+    remember-me-expiration-ms: 604800000
